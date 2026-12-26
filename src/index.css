@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --cmd-bg: #000000;
+  --cmd-chrome: #0f0f12;
+  --cmd-border: #2a2433;
+  --cmd-green: #4ade80;
+  --cmd-green-bright: #39ff14;
+  --cmd-purple: #a855f7;
+  --cmd-purple-bright: #c084fc;
+  --cmd-text: #e4e4e7;
+  --cmd-muted: #9ca3af;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: var(--cmd-text);
+    font-family: 'IBM Plex Mono', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+    scrollbar-width: thin;
+    scrollbar-color: #6b21a8 #09090b;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: #000000;
+    color: var(--cmd-text);
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050507;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7e22ce 0%, #22c55e 100%);
+    border: 2px solid #050507;
+  }
+}
+
+/* Subtle CRT horizontal scanline texture — zero blur, pointer-events-none */
+.cmd-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Authentic CMD blinking block/underscore cursor */
+@keyframes cmd-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cmd-cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 0.14em;
+  background-color: #e4e4e7;
+  vertical-align: -0.06em;
+  animation: cmd-cursor-blink 1.05s step-end infinite;
+}
+
+.cmd-cursor-purple {
+  background-color: #c084fc;
+}
+
+@keyframes cmd-glow-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cmd-reveal {
+  animation: cmd-glow-fade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cmd-neon-purple-text {
+  color: #d8b4fe;
+  text-shadow: 0 0 14px rgba(168, 85, 247, 0.65), 0 0 28px rgba(168, 85, 247, 0.32);
+}
+
+.cmd-neon-green-text {
+  color: #4ade80;
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+}
+
+.curtain-display-font {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.curtain-neon-title {
+  color: #f5ebff;
+  text-shadow:
+    0 0 10px rgba(192, 132, 252, 0.95),
+    0 0 26px rgba(168, 85, 247, 0.78),
+    0 0 54px rgba(147, 51, 234, 0.55),
+    0 4px 18px rgba(0, 0, 0, 0.85);
+}
+
+.curtain-cta-glow {
+  text-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmd-cursor {
+    animation: none;
+    opacity: 1;
+  }
+  .cmd-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

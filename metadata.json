@@ -1,0 +1,6 @@
+{
+  "name": "Christmas Plum Cake CMD",
+  "description": "An interactive 3D Christmas Plum Cake experience styled as a retro Windows Command Prompt where you slice the cake by scrolling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
